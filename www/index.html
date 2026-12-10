@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Learning English by Ananda</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<style>
+:root{--bg:#f4f5ff;--card:#fff;--tx:#1e1b4b;--mu:#6b7280;--pr:#4f46e5;--prt:#fff;--ok:#16a34a;--okb:#dcfce7;--er:#dc2626;--erb:#fee2e2;--bd:#e0e2f5;--chip:#eceeff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12112a;--card:#1d1b3a;--tx:#ece9ff;--mu:#a5a3c7;--pr:#818cf8;--prt:#12112a;--ok:#4ade80;--okb:#14351f;--er:#f87171;--erb:#3d1818;--bd:#33305c;--chip:#2a2750}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12112a;--card:#1d1b3a;--tx:#ece9ff;--mu:#a5a3c7;--pr:#818cf8;--prt:#12112a;--ok:#4ade80;--okb:#14351f;--er:#f87171;--erb:#3d1818;--bd:#33305c;--chip:#2a2750}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+.app{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:18px;gap:8px;margin:4px 0 12px;display:flex;justify-content:space-between;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.st{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px;text-align:center}
+.st b{display:block;font-size:20px}.st span{font-size:12px;color:var(--mu)}
+.daily{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;flex-wrap:wrap}
+.dtop select{font-size:14px;padding:4px 8px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.bar{height:10px;border-radius:99px;background:var(--chip);margin:8px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px;transition:width .3s}
+.rm{font-size:13px;color:var(--mu)}
+.tabs select{flex:1.2;min-width:0;padding:10px 4px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:14px;font-weight:600}
+.pr{color:var(--pr);font-weight:600;margin:-6px 0 12px;font-size:17px;overflow-wrap:anywhere}.pr:empty{display:none}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px 4px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:14px;font-weight:600}
+.tabs button.on{background:var(--pr);color:var(--prt);border-color:var(--pr)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px}
+.badge{display:inline-block;background:var(--chip);color:var(--pr);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:700}
+.badge.lv{background:var(--pr);color:var(--prt);margin-left:6px}
+.lbl{color:var(--mu);font-size:13px;margin:14px 0 2px}
+.mean{font-size:26px;font-weight:700;margin:0 0 14px;overflow-wrap:anywhere}
+.pat{font-family:ui-monospace,Menlo,monospace;letter-spacing:2px;color:var(--mu);min-height:22px;margin-bottom:8px;overflow-wrap:anywhere;font-size:14px}
+textarea{width:100%;font-size:18px;padding:12px;border-radius:14px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);font-family:inherit;resize:none}
+textarea:focus{outline:none;border-color:var(--pr)}
+.sub{color:var(--mu);font-size:17px;margin:-8px 0 14px;display:none;overflow-wrap:anywhere}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-weight:600;display:none;overflow-wrap:anywhere}
+.fb.ok{display:block;background:var(--okb);color:var(--ok)}.fb.er{display:block;background:var(--erb);color:var(--er)}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.row button,.btn{flex:1;min-width:90px;padding:12px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:15px;font-weight:600}
+.row .main{background:var(--pr);color:var(--prt);border-color:var(--pr);flex:2}
+.sh{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700;padding:12px;background:var(--card);border:1px solid var(--bd);border-radius:14px}
+.imp{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:6px;font-size:14px}
+.imp code{background:var(--chip);padding:1px 6px;border-radius:6px;font-size:13px}
+.imp textarea{font-size:14px;min-height:110px}
+.msg{margin-top:8px;font-weight:600;color:var(--ok)}
+
+:root[data-skin]{--ok:#16a34a;--okb:#dcfce7;--er:#dc2626;--erb:#fee2e2;color-scheme:light}
+:root[data-skin="midnight"],:root[data-skin="coffee"]{--ok:#4ade80;--okb:#14351f;--er:#f87171;--erb:#3d1818;color-scheme:dark}
+:root[data-skin="ocean"]{--bg:#ecfeff;--card:#fff;--tx:#083344;--mu:#5b7083;--pr:#0e7490;--prt:#fff;--bd:#bdeaf2;--chip:#d5f3f9}
+:root[data-skin="forest"]{--bg:#f0fdf4;--card:#fff;--tx:#14301f;--mu:#5f7a68;--pr:#15803d;--prt:#fff;--bd:#c9ebd3;--chip:#dcf5e3}
+:root[data-skin="sunset"]{--bg:#fff7ed;--card:#fff;--tx:#431407;--mu:#8a6a5a;--pr:#ea580c;--prt:#fff;--bd:#fbdcc3;--chip:#ffead6}
+:root[data-skin="sakura"]{--bg:#fdf2f8;--card:#fff;--tx:#4a1d37;--mu:#86647a;--pr:#db2777;--prt:#fff;--bd:#f6cde1;--chip:#fce3ef}
+:root[data-skin="midnight"]{--bg:#0b1220;--card:#111a2e;--tx:#e6edf7;--mu:#97a6bd;--pr:#38bdf8;--prt:#04121f;--bd:#22304a;--chip:#172540}
+:root[data-skin="coffee"]{--bg:#1f1611;--card:#2a1e17;--tx:#f3e7dc;--mu:#b9a493;--pr:#f59e0b;--prt:#1f1611;--bd:#43322a;--chip:#392a21}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><span style="display:flex;align-items:center;gap:8px"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lg)"/><rect x="11" y="15" width="42" height="29" rx="9" fill="#fff"/><path d="M19 43h10l-9 9z" fill="#fff"/><text x="32" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="19" fill="#4f46e5">Aa</text><rect x="23" y="39" width="18" height="2.5" rx="1.2" fill="#facc15"/></svg>Learning English by Ananda</span><small id="cnt" style="font-size:12px;color:var(--mu);font-weight:500"></small></h1>
+  <div class="daily">
+    <div class="dtop"><span id="dtx"></span><span id="dst"></span><label style="font-weight:500;font-size:13px">Target <select id="goal"><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option></select></label></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="rm" id="rm"></div>
+  </div>
+  <div class="stats">
+    <div class="st"><b id="sc">0</b><span>Skor</span></div>
+    <div class="st"><b id="sk">0</b><span>Beruntun</span></div>
+    <div class="st"><b id="bs">0</b><span>Terbaik</span></div>
+  </div>
+  <div class="tabs" id="opts"><select id="lvl"></select><button id="tAuto"></button><button id="tMus"></button></div>
+  <div class="tabs" id="look"><select id="skin"></select><select id="mus"></select></div>
+  <div class="tabs" id="dirs">
+    <button data-d="guess" class="on">Tebak dari arti</button>
+    <button data-d="copy">Ketik ulang</button>
+  </div>
+  <div class="tabs" id="tabs">
+    <button data-m="all" class="on">Semua</button>
+    <button data-m="w">Kata</button>
+    <button data-m="s">Kalimat</button>
+  </div>
+  <div class="card">
+    <span class="badge" id="bd"></span><span class="badge lv" id="lvb"></span>
+    <p class="lbl" id="lb">Ketik dalam bahasa Inggris:</p>
+    <p class="mean" id="mn"></p>
+    <div class="sub" id="sb"></div>
+    <div class="pr" id="pr"></div>
+    <div class="pat" id="pt"></div>
+    <textarea id="in" rows="2" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Ketik jawabanmu di sini…"></textarea>
+    <div class="fb" id="fb"></div>
+    <div class="row">
+      <button id="hint">💡 Petunjuk</button>
+      <button id="say">🔊 Suara</button>
+      <button id="skip">Lewati</button>
+      <button class="main" id="go">Kirim</button>
+    </div>
+  </div>
+
+  <details>
+    <summary>🗣️ Cara membaca IPA</summary>
+    <div class="imp">Cara baca memakai <b>IPA</b> (International Phonetic Alphabet), gaya Inggris Amerika. ˈ = tekanan utama, ˌ = tekanan kedua. Contoh bunyi: <code>ð</code> th lembut (the), <code>θ</code> th keras (think), <code>ʃ</code> sy (ship), <code>ŋ</code> ng (sing), <code>æ</code> a-e (cat), <code>ɛ</code> e terbuka, <code>ɪ</code> i pendek, <code>i</code> i panjang, <code>ʊ</code> u pendek, <code>u</code> u panjang, <code>ə</code> e lemah, <code>ɝ ɚ</code> er, <code>aɪ</code> ai, <code>aʊ</code> au, <code>eɪ</code> ei, <code>oʊ</code> ou, <code>ɔɪ</code> oi. Untuk kalimat, IPA ditulis per kata, jadi belum menggambarkan sambungan bunyi saat bicara cepat. Dengarkan juga lewat tombol Suara.</div>
+  </details>
+  <details>
+    <summary>➕ Impor kosa kata</summary>
+    <div class="imp">
+      <p>Satu baris satu entri, dengan format:<br><code>inggris;indonesia;jenis;level;IPA</code><br>(jenis, level A1–C2, dan IPA boleh dikosongkan)</p>
+      <p>Pemisah boleh <code>;</code> atau <code>|</code> atau tab. Jenis boleh dikosongkan atau diisi: <code>n</code> benda, <code>v</code> kerja, <code>a</code> sifat, <code>r</code> keterangan, <code>c</code> lainnya, <code>p</code> frasa, <code>s</code> kalimat.</p>
+      <textarea id="imp" placeholder="apple;apel;n&#10;I like apples.;Saya suka apel.;s"></textarea>
+      <div class="row">
+        <label class="btn" style="text-align:center">📁 Pilih file .txt / .csv<input type="file" id="file" accept=".txt,.csv,text/plain,text/csv" hidden></label>
+        <button class="main" id="doimp">Impor</button>
+      </div>
+      <div class="row"><button id="clr">Hapus semua hasil impor</button></div>
+      <div class="msg" id="msg"></div>
+    </div>
+  </details>
+</div>
+
+<script>
+const TY={n:"Kata benda",v:"Kata kerja",a:"Kata sifat",r:"Kata keterangan",c:"Kata lain",p:"Frasa",s:"Kalimat"};
+const RAW=`book|buku|n||bʊk
+water|air|n||ˈwɔtɚ
+house|rumah|n||haʊs
+friend|teman|n||frɛnd
+school|sekolah|n||skul
+food|makanan|n||fud
+family|keluarga|n||ˈfæməli
+city|kota|n||ˈsɪti
+car|mobil|n||kɑr
+time|waktu|n||taɪm
+day|hari|n||deɪ
+night|malam|n||naɪt
+money|uang|n||ˈmʌni
+door|pintu|n||dɔr
+window|jendela|n||ˈwɪndoʊ
+table|meja|n||ˈteɪbəl
+chair|kursi|n||tʃɛr
+tree|pohon|n||tri
+sun|matahari|n||sʌn
+moon|bulan|n||mun
+rain|hujan|n||reɪn
+river|sungai|n||ˈrɪvɚ
+sea|laut|n||si
+mountain|gunung|n||ˈmaʊntən
+road|jalan|n||roʊd
+market|pasar|n||ˈmɑrkət
+teacher|guru|n||ˈtitʃɚ
+student|murid|n||ˈstudənt
+doctor|dokter|n||ˈdɑktɚ
+kitchen|dapur|n||ˈkɪtʃən
+bed|tempat tidur|n||bɛd
+morning|pagi|n||ˈmɔrnɪŋ
+breakfast|sarapan|n||ˈbrɛkfəst
+dream|mimpi|n||drim
+problem|masalah|n||ˈprɑbləm
+answer|jawaban|n||ˈænsɚ
+question|pertanyaan|n||ˈkwɛstʃən
+eat|makan|v||it
+drink|minum|v||drɪŋk
+sleep|tidur|v||slip
+walk|berjalan|v||wɔk
+run|berlari|v||rʌn
+read|membaca|v||rɛd
+write|menulis|v||raɪt
+speak|berbicara|v||spik
+listen|mendengarkan|v||ˈlɪsən
+learn|belajar|v||lɝn
+teach|mengajar|v||titʃ
+buy|membeli|v||baɪ
+sell|menjual|v||sɛl
+open|membuka|v||ˈoʊpən
+close|menutup|v||kloʊs
+give|memberi|v||ɡɪv
+take|mengambil|v||teɪk
+help|membantu|v||hɛlp
+love|mencintai|v||lʌv
+need|membutuhkan|v||nid
+know|mengetahui|v||noʊ
+think|berpikir|v||θɪŋk
+understand|mengerti|v||ˌʌndɚˈstænd
+wait|menunggu|v||weɪt
+come|datang|v||kʌm
+go|pergi|v||ɡoʊ
+play|bermain|v||pleɪ
+cook|memasak|v||kʊk
+swim|berenang|v||swɪm
+sing|menyanyi|v||sɪŋ
+visit|mengunjungi|v||ˈvɪzɪt
+forget|melupakan|v||fɚˈɡɛt
+remember|mengingat|v||rɪˈmɛmbɚ
+try|mencoba|v||traɪ
+start|memulai|v||stɑrt
+finish|menyelesaikan|v||ˈfɪnɪʃ
+big|besar|a||bɪɡ
+small|kecil|a||smɔl
+good|baik|a||ɡʊd
+bad|buruk|a||bæd
+happy|bahagia|a||ˈhæpi
+sad|sedih|a||sæd
+hot|panas|a||hɑt
+cold|dingin|a||koʊld
+new|baru|a||nu
+old|tua|a||oʊld
+fast|cepat|a||fæst
+slow|lambat|a||sloʊ
+easy|mudah|a||ˈizi
+difficult|sulit|a||ˈdɪfəkəlt
+beautiful|cantik|a||ˈbjutəfəl
+tall|tinggi|a||tɔl
+short|pendek|a||ʃɔrt
+clean|bersih|a||klin
+dirty|kotor|a||ˈdɝti
+expensive|mahal|a||ɪkˈspɛnsɪv
+cheap|murah|a||tʃip
+hungry|lapar|a||ˈhʌŋɡri
+tired|lelah|a||ˈtaɪɚd
+busy|sibuk|a||ˈbɪzi
+strong|kuat|a||strɔŋ
+always|selalu|r||ˈɔlˌweɪz
+never|tidak pernah|r||ˈnɛvɚ
+often|sering|r||ˈɔfən
+sometimes|kadang-kadang|r||səmˈtaɪmz
+slowly|perlahan-lahan|r||ˈsloʊli
+today|hari ini|r||təˈdeɪ
+tomorrow|besok|r||təˈmɑˌroʊ
+yesterday|kemarin|r||ˈjɛstɚˌdeɪ
+now|sekarang|r||naʊ
+here|di sini|r||hir
+there|di sana|r||ðɛr
+very|sangat|r||ˈvɛri
+and|dan|c||ənd
+but|tetapi|c||bʌt
+because|karena|c||bɪˈkɔz
+with|dengan|c||wɪð
+without|tanpa|c||wɪˈθaʊt
+behind|di belakang|c||bɪˈhaɪnd
+between|di antara|c||bɪˈtwin
+good morning|selamat pagi|p||ɡʊd ˈmɔrnɪŋ
+thank you|terima kasih|p||θæŋk ju
+you are welcome|sama-sama|p||ju ɑr ˈwɛlkəm
+excuse me|permisi|p||ɪkˈskjus mi
+see you later|sampai jumpa nanti|p||si ju ˈleɪtɚ
+how are you|apa kabar|p||haʊ ɑr ju
+I drink water every morning.|Saya minum air setiap pagi.|s||aɪ drɪŋk ˈwɔtɚ ˈɛvɚi ˈmɔrnɪŋ
+She reads a book in the library.|Dia membaca buku di perpustakaan.|s||ʃi ridz ə bʊk ɪn ðə ˈlaɪbrɛˌri
+We are going to the market today.|Kami pergi ke pasar hari ini.|s||wi ɑr ˈɡoʊɪŋ tu ðə ˈmɑrkət təˈdeɪ
+My father works in a big hospital.|Ayah saya bekerja di rumah sakit besar.|s||maɪ ˈfɑðɚ wɝks ɪn ə bɪɡ ˈhɑˌspɪtəl
+Can you help me, please?|Bisakah kamu membantu saya, tolong?|s||kæn ju hɛlp mi pliz
+Where is the nearest bank?|Di mana bank terdekat?|s||wɛr ɪz ðə ˈnɪrəst bæŋk
+I do not understand this question.|Saya tidak mengerti pertanyaan ini.|s||aɪ du nɑt ˌʌndɚˈstænd ðɪs ˈkwɛstʃən
+The weather is very hot today.|Cuaca sangat panas hari ini.|s||ðə ˈwɛðɚ ɪz ˈvɛri hɑt təˈdeɪ
+He always goes to school by bike.|Dia selalu pergi ke sekolah naik sepeda.|s||hi ˈɔlˌweɪz ɡoʊz tu skul baɪ baɪk
+They are playing football in the field.|Mereka sedang bermain sepak bola di lapangan.|s||ðeɪ ɑr ˈpleɪɪŋ ˈfʊtˌbɔl ɪn ðə fild
+I want to learn English every day.|Saya ingin belajar bahasa Inggris setiap hari.|s||aɪ wɑnt tu lɝn ˈɪŋɡlɪʃ ˈɛvɚi deɪ
+My mother cooks delicious food.|Ibu saya memasak makanan yang lezat.|s||maɪ ˈmʌðɚ kʊks dɪˈlɪʃəs fud
+What time does the movie start?|Pukul berapa filmnya mulai?|s||wʌt taɪm dʌz ðə ˈmuvi stɑrt
+Please open the window.|Tolong buka jendelanya.|s||pliz ˈoʊpən ðə ˈwɪndoʊ
+I have two brothers and one sister.|Saya punya dua saudara laki-laki dan satu saudara perempuan.|s||aɪ hæv tu ˈbrʌðɚz ənd wʌn ˈsɪstɚ
+Last night I slept very well.|Tadi malam saya tidur nyenyak.|s||læst naɪt aɪ slɛpt ˈvɛri wɛl
+She is taller than her brother.|Dia lebih tinggi daripada saudara laki-lakinya.|s||ʃi ɪz ˈtɔlɚ ðæn hɝ ˈbrʌðɚ
+I will visit my grandmother tomorrow.|Saya akan mengunjungi nenek saya besok.|s||aɪ wɪl ˈvɪzɪt maɪ ˈɡrændˌmʌðɚ təˈmɑˌroʊ
+The children are singing a happy song.|Anak-anak sedang menyanyikan lagu yang riang.|s||ðə ˈtʃɪldrən ɑr ˈsɪŋɪŋ ə ˈhæpi sɔŋ
+How much does this shirt cost?|Berapa harga baju ini?|s||haʊ mʌtʃ dʌz ðɪs ʃɝt kɑst
+I left my phone at home.|Saya meninggalkan ponsel saya di rumah.|s||aɪ lɛft maɪ foʊn æt hoʊm
+It is raining, so take an umbrella.|Sedang hujan, jadi bawalah payung.|s||ɪt ɪz ˈreɪnɪŋ soʊ teɪk æn əmˈbrɛlə
+Learning a new language takes time and patience.|Belajar bahasa baru membutuhkan waktu dan kesabaran.|s||ˈlɝnɪŋ ə nu ˈlæŋɡwədʒ teɪks taɪm ənd ˈpeɪʃəns
+If you practice every day, you will improve quickly.|Jika kamu berlatih setiap hari, kamu akan cepat membaik.|s||ɪf ju ˈpræktəs ˈɛvɚi deɪ ju wɪl ˌɪmˈpruv ˈkwɪkli
+I have been living in this city for five years.|Saya sudah tinggal di kota ini selama lima tahun.|s||aɪ hæv bɪn ˈlɪvɪŋ ɪn ðɪs ˈsɪti fɔr faɪv jɪrz
+My best friend gave me a beautiful gift on my birthday.|Sahabat saya memberi saya hadiah yang indah pada hari ulang tahun saya.|s||maɪ bɛst frɛnd ɡeɪv mi ə ˈbjutəfəl ɡɪft ɑn maɪ ˈbɝθˌdeɪ
+Although he was tired, he finished his homework.|Meskipun lelah, dia menyelesaikan pekerjaan rumahnya.|s||ˌɔlˈðoʊ hi wɑz ˈtaɪɚd hi ˈfɪnɪʃt hɪz ˈhoʊmˌwɝk
+Could you tell me how to get to the train station?|Bisakah kamu memberi tahu saya cara menuju stasiun kereta?|s||kʊd ju tɛl mi haʊ tu ɡɛt tu ðə treɪn ˈsteɪʃən
+mother|ibu|n||ˈmʌðɚ
+father|ayah|n||ˈfɑðɚ
+brother|saudara laki-laki|n||ˈbrʌðɚ
+sister|saudara perempuan|n||ˈsɪstɚ
+grandmother|nenek|n||ˈɡrændˌmʌðɚ
+grandfather|kakek|n||ˈɡrændˌfɑðɚ
+child|anak|n||tʃaɪld
+baby|bayi|n||ˈbeɪbi
+neighbor|tetangga|n||ˈneɪbɚ
+head|kepala|n||hɛd
+hand|tangan|n||hænd
+foot|kaki|n||fʊt
+eye|mata|n||aɪ
+ear|telinga|n||ir
+mouth|mulut|n||maʊθ
+nose|hidung|n||noʊz
+hair|rambut|n||hɛr
+rice|nasi|n||raɪs
+bread|roti|n||brɛd
+egg|telur|n||ɛɡ
+milk|susu|n||mɪlk
+fish|ikan|n||fɪʃ
+chicken|ayam|n||ˈtʃɪkən
+fruit|buah|n||frut
+apple|apel|n||ˈæpəl
+banana|pisang|n||bəˈnænə
+coffee|kopi|n||ˈkɑfi
+tea|teh|n||ti
+sugar|gula|n||ˈʃʊɡɚ
+salt|garam|n||sɔlt
+cat|kucing|n||kæt
+dog|anjing|n||dɔɡ
+bird|burung|n||bɝd
+horse|kuda|n||hɔrs
+cow|sapi|n||kaʊ
+hospital|rumah sakit|n||ˈhɑˌspɪtəl
+library|perpustakaan|n||ˈlaɪbrɛˌri
+airport|bandara|n||ˈɛrˌpɔrt
+station|stasiun|n||ˈsteɪʃən
+office|kantor|n||ˈɔfɪs
+beach|pantai|n||bitʃ
+village|desa|n||ˈvɪlədʒ
+wash|mencuci|v||wɑʃ
+wear|memakai|v||wɛr
+sit|duduk|v||sɪt
+stand|berdiri|v||stænd
+laugh|tertawa|v||læf
+cry|menangis|v||kraɪ
+call|menelepon|v||kɔl
+send|mengirim|v||sɛnd
+build|membangun|v||bɪld
+drive|mengemudi|v||draɪv
+travel|bepergian|v||ˈtrævəl
+ask|bertanya|v||æsk
+wake up|bangun tidur|v||weɪk ʌp
+red|merah|a||rɛd
+blue|biru|a||blu
+green|hijau|a||ɡrin
+yellow|kuning|a||ˈjɛloʊ
+black|hitam|a||blæk
+white|putih|a||waɪt
+young|muda|a||jʌŋ
+rich|kaya|a||rɪtʃ
+poor|miskin|a||pur
+dark|gelap|a||dɑrk
+bright|terang|a||braɪt
+heavy|berat|a||ˈhɛvi
+quiet|tenang|a||ˈkwaɪət
+angry|marah|a||ˈæŋɡri
+afraid|takut|a||əˈfreɪd
+healthy|sehat|a||ˈhɛlθi
+sick|sakit|a||sɪk
+one|satu|c||wʌn
+two|dua|c||tu
+three|tiga|c||θri
+four|empat|c||fɔr
+five|lima|c||faɪv
+six|enam|c||sɪks
+seven|tujuh|c||ˈsɛvən
+eight|delapan|c||eɪt
+nine|sembilan|c||naɪn
+ten|sepuluh|c||tɛn
+good night|selamat malam|p||ɡʊd naɪt
+nice to meet you|senang bertemu denganmu|p||naɪs tu mit ju
+what is your name|siapa namamu|p||wʌt ɪz jɔr neɪm
+I do not know|saya tidak tahu|p||aɪ du nɑt noʊ
+of course|tentu saja|p||ʌv kɔrs
+take care|jaga diri baik-baik|p||teɪk kɛr
+happy birthday|selamat ulang tahun|p||ˈhæpi ˈbɝθˌdeɪ
+My name is Budi.|Nama saya Budi.|s||
+I live in Makassar.|Saya tinggal di Makassar.|s||
+This is my house.|Ini rumah saya.|s||ðɪs ɪz maɪ haʊs
+The cat is sleeping on the bed.|Kucing itu sedang tidur di tempat tidur.|s||ðə kæt ɪz ˈslipɪŋ ɑn ðə bɛd
+I like to drink coffee in the morning.|Saya suka minum kopi di pagi hari.|s||aɪ laɪk tu drɪŋk ˈkɑfi ɪn ðə ˈmɔrnɪŋ
+Do you speak English?|Apakah kamu berbicara bahasa Inggris?|s||du ju spik ˈɪŋɡlɪʃ
+Please speak more slowly.|Tolong berbicara lebih pelan.|s||pliz spik mɔr ˈsloʊli
+I am learning English because I want to travel.|Saya belajar bahasa Inggris karena saya ingin bepergian.|s||aɪ æm ˈlɝnɪŋ ˈɪŋɡlɪʃ bɪˈkɔz aɪ wɑnt tu ˈtrævəl
+The bus arrives at eight in the morning.|Bus tiba pukul delapan pagi.|s||ðə bʌs ɚˈaɪvz æt eɪt ɪn ðə ˈmɔrnɪŋ
+She wears a red dress.|Dia memakai gaun merah.|s||ʃi wɛrz ə rɛd drɛs
+My brother is a very good cook.|Saudara laki-laki saya adalah juru masak yang sangat baik.|s||maɪ ˈbrʌðɚ ɪz ə ˈvɛri ɡʊd kʊk
+We eat rice and fish for lunch.|Kami makan nasi dan ikan saat makan siang.|s||wi it raɪs ənd fɪʃ fɔr lʌntʃ
+There are many birds in the tree.|Ada banyak burung di pohon itu.|s||ðɛr ɑr ˈmɛni bɝdz ɪn ðə tri
+I need to wash my hands before eating.|Saya perlu mencuci tangan sebelum makan.|s||aɪ nid tu wɑʃ maɪ hændz bɪˈfɔr ˈitɪŋ
+He is afraid of dogs.|Dia takut pada anjing.|s||hi ɪz əˈfreɪd ʌv dɑɡz
+The hospital is next to the school.|Rumah sakit itu berada di sebelah sekolah.|s||ðə ˈhɑˌspɪtəl ɪz nɛkst tu ðə skul
+After work, I go home and rest.|Setelah bekerja, saya pulang dan beristirahat.|s||ˈæftɚ wɝk aɪ ɡoʊ hoʊm ənd rɛst
+It is important to sleep eight hours every night.|Penting untuk tidur delapan jam setiap malam.|s||ɪt ɪz ˌɪmˈpɔrtənt tu slip eɪt ˈaʊɚz ˈɛvɚi naɪt
+journey|perjalanan|n|A2|ˈdʒɝni
+weather|cuaca|n|A2|ˈwɛðɚ
+holiday|liburan|n|A2|ˈhɑləˌdeɪ
+health|kesehatan|n|A2|hɛlθ
+decision|keputusan|n|B1|dɪˈsɪʒən
+experience|pengalaman|n|B1|ɪkˈspɪriəns
+environment|lingkungan|n|B1|ɪnˈvaɪrənmənt
+opportunity|kesempatan|n|B1|ˌɑpɚˈtunəti
+improve|memperbaiki|v|B1|ˌɪmˈpruv
+achieve|mencapai|v|B1|əˈtʃiv
+reliable|dapat diandalkan|a|B2|rɪˈlaɪəbəl
+essential|sangat penting|a|B2|ɛˈsɛnʃəl
+efficient|efisien|a|B2|ɪˈfɪʃənt
+challenge|tantangan|n|B2|ˈtʃæləndʒ
+consequence|akibat|n|B2|ˈkɑnsəkwəns
+negotiate|bernegosiasi|v|B2|nəˈɡoʊʃiˌeɪt
+sustainable|berkelanjutan|a|C1|səˈsteɪnəbəl
+inevitable|tak terelakkan|a|C1|ˌɪˈnɛvətəbəl
+ambiguous|ambigu|a|C1|æmˈbɪɡjuəs
+reluctant|enggan|a|C1|rɪˈlʌktənt
+meticulous|sangat teliti|a|C2|məˈtɪkjələs
+ubiquitous|ada di mana-mana|a|C2|juˈbɪkwɪtəs
+ephemeral|sementara|a|C2|ɪˈfɛmɚəl
+The journey took three hours by train.|Perjalanan itu memakan waktu tiga jam dengan kereta.|s|A2|ðə ˈdʒɝni tʊk θri ˈaʊɚz baɪ treɪn
+I am worried about the weather this weekend.|Saya khawatir tentang cuaca akhir pekan ini.|s|A2|aɪ æm ˈwɝid əˈbaʊt ðə ˈwɛðɚ ðɪs ˈwiˌkɛnd
+You should see a doctor if you feel sick.|Kamu sebaiknya menemui dokter jika merasa sakit.|s|A2|ju ʃʊd si ə ˈdɑktɚ ɪf ju fil sɪk
+She has lived abroad, so she speaks three languages.|Dia pernah tinggal di luar negeri, jadi dia berbicara tiga bahasa.|s|B1|ʃi hæz lɪvd əˈbrɔd soʊ ʃi spiks θri ˈlæŋɡwədʒəz
+I would have called you if I had known about the problem.|Saya pasti sudah meneleponmu seandainya saya tahu tentang masalah itu.|s|B2|aɪ wʊd hæv kɔld ju ɪf aɪ hæd noʊn əˈbaʊt ðə ˈprɑbləm
+Not only did he apologize, but he also offered to pay for the damage.|Dia tidak hanya meminta maaf, tetapi juga menawarkan diri membayar kerusakannya.|s|C1|nɑt ˈoʊnli dɪd hi əˈpɑləˌdʒaɪz bʌt hi ˈɔlsoʊ ˈɔfɚd tu peɪ fɔr ðə ˈdæmədʒ
+Had it not been for your support, we would never have completed the project on time.|Seandainya bukan karena dukunganmu, kami tidak akan pernah menyelesaikan proyek itu tepat waktu.|s|C1|hæd ɪt nɑt bɪn fɔr jɔr səˈpɔrt wi wʊd ˈnɛvɚ hæv kəmˈplitəd ðə ˈprɑdʒɛkt ɑn taɪm
+The rhetoric of the politician, though eloquent, concealed a profound lack of substance.|Retorika politisi itu, meskipun fasih, menyembunyikan kurangnya substansi yang mendalam.|s|C2|ðə ˈrɛtɚɪk ʌv ðə ˌpɑləˈtɪʃən ðoʊ ˈɛləkwənt kənˈsild ə proʊˈfaʊnd læk ʌv ˈsʌbstəns
+Notwithstanding the considerable obstacles, the team persevered and ultimately prevailed.|Meskipun ada rintangan yang sangat besar, tim itu bertahan dan akhirnya berhasil.|s|C2|ˌnɑtwɪθˈstændɪŋ ðə kənˈsɪdɚəbəl ˈɑbstəkəlz ðə tim ˌpɝsəˈvɪrd ənd ˈʌltəmətli prɪˈveɪld`;
+const BASE=RAW.split("\n").map(l=>{const p=l.split("|");return{en:p[0],id:p[1],t:p[2],l:p[3]||"",pr:p[4]||""}});
+
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let custom=store.get("kk_custom",[]);
+let st=store.get("kk_stats",{sc:0,best:0});
+let streak=0,mode="all",queue=[],cur=null,hint=0,state="ask",usedHint=false;
+let dir=store.get("kk_dir","guess");if(dir!=="copy")dir="guess";
+const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+let dy=Object.assign({date:"",done:0,goal:20,streak:0,last:"",reached:false},store.get("kk_day",{}));
+function rollDay(){const n=new Date(),t=fmt(n);if(dy.date!==t){dy.date=t;dy.done=0;dy.reached=false}
+  const y=new Date(n);y.setDate(y.getDate()-1);if(dy.last&&dy.last!==t&&dy.last!==fmt(y))dy.streak=0;store.set("kk_day",dy)}
+function tick(){rollDay();dy.done++;let m="";if(!dy.reached&&dy.done>=dy.goal){dy.reached=true;dy.streak++;dy.last=dy.date;m=" 🎉 Target harian tercapai! 🔥 "+dy.streak+" hari beruntun"}store.set("kk_day",dy);return m}
+function renderDaily(){const p=Math.min(100,Math.round(dy.done/dy.goal*100));
+  $("dtx").textContent=(dy.reached?"🎉 ":"🎯 ")+"Hari ini: "+dy.done+"/"+dy.goal;$("dst").textContent="🔥 "+dy.streak+" hari";$("bar").style.width=p+"%";$("goal").value=String(dy.goal);
+  let r;if(dy.reached)r="Mantap! Target hari ini selesai. Lanjut terus kalau mau.";
+  else if(dy.done===0)r="⏰ Kamu belum belajar hari ini. Yuk mulai!"+(dy.streak?" Selesaikan target agar rentetan "+dy.streak+" harimu tidak putus.":"");
+  else r="Tinggal "+(dy.goal-dy.done)+" lagi untuk mencapai target hari ini."+(dy.streak?" Jaga rentetan "+dy.streak+" harimu!":"");
+  $("rm").textContent=r}
+$("goal").onchange=e=>{dy.goal=+e.target.value;store.set("kk_day",dy);renderDaily()};
+let lv=store.get("kk_lv","all"),round=0,missed=false,ac=null,mt=null,mg=null;
+const set=Object.assign({auto:true,music:false,skin:"auto",track:"ambient"},store.get("kk_set",{}));
+const LVS=["A1","A2","B1","B2","C1","C2"];
+const A2W=new Set("difficult,expensive,forget,remember,visit,between,without,behind,sometimes,neighbor,library,airport,station,village,travel,afraid,healthy,quiet,heavy,build,send,drive,problem,idea,question,dream,mountain,market,because,never,often,answer,understand".split(","));
+function lvl(e){if(e.l)return e.l;if(e.t==="s"){const n=e.en.split(/\s+/).length;return n<=5?"A1":n<=8?"A2":n<=10?"B1":n<=12?"B2":n<=14?"C1":"C2"}return A2W.has(e.en)?"A2":"A1"}
+const PR={};
+const prOf=e=>e.pr||PR[e.en.toLowerCase()]||"";
+const prs=e=>{const p=prOf(e);return p?" · /"+p+"/":""};
+function again(e){const k=3+Math.floor(Math.random()*4);queue.splice(Math.max(0,queue.length-k),0,e)}
+function speak(t){
+  const T=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech;
+  const web=()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;const v=speechSynthesis.getVoices().find(x=>/^en/i.test(x.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+  if(T){try{T.stop().catch(()=>{})}catch(e){}try{T.speak({text:t,lang:"en-US",rate:.9,pitch:1,volume:1}).catch(web)}catch(e){web()}}else web()}
+const MUS={ambient:"🌙 Ambient lembut",piano:"🎹 Piano tenang",lofi:"☕ Lo-fi santai",rain:"🌧️ Suara hujan"};
+let srcs=[],tms=[],nbuf=null;
+function stopMusic(){tms.forEach(clearInterval);tms=[];srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];mt=null;if(mg&&ac)mg.gain.setTargetAtTime(0,ac.currentTime,.15)}
+function music(on){
+  stopMusic();if(!on)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  const g0=mg=ac.createGain();g0.gain.value=.07;g0.connect(ac.destination);mt=1;
+  const N=(f,d,v,ty,a)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=ty||"sine";o.frequency.value=f;o.connect(g);g.connect(g0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(a||.4));g.gain.linearRampToValueAtTime(0,t+d);o.start(t);o.stop(t+d+.1)};
+  const nb=nbuf=nbuf||(()=>{const b=ac.createBuffer(1,Math.floor(ac.sampleRate*2),ac.sampleRate),d=b.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1;return b})();
+  const NZ=(dur,fl,ty,v)=>{const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;s.buffer=nb;f.type=ty;f.frequency.value=fl;g.gain.setValueAtTime(v,t);g.gain.linearRampToValueAtTime(0,t+dur);s.connect(f);f.connect(g);g.connect(g0);s.start(t);s.stop(t+dur+.05)};
+  const tr=set.track||"ambient",every=(ms,fn)=>{fn();tms.push(setInterval(fn,ms))};let i=0;
+  if(tr==="ambient"){const ch=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]],pn=[523.3,587.3,659.3,784,880];
+    every(4000,()=>{ch[i%4].forEach(f=>N(f,3.8,.5));[0,1,2,3].forEach(k=>setTimeout(()=>N(pn[Math.floor(Math.random()*5)],1.6,.35),k*1000+500));i++})}
+  else if(tr==="piano"){const ch=[[261.6,329.6,392,523.3],[220,261.6,329.6,440],[174.6,220,261.6,349.2],[196,246.9,293.7,392]];
+    every(600,()=>{const c=ch[Math.floor(i/8)%4],q=[0,1,2,3,2,1,2,1][i%8];N(c[q],2.2,.5,"triangle",.01);if(i%8===0)N(c[0]/2,3,.4,"sine",.02);if(Math.random()<.2)N(c[3]*2,1.5,.25,"triangle",.01);i++})}
+  else if(tr==="lofi"){const ch=[[146.8,174.6,220,261.6],[196,246.9,293.7,349.2],[130.8,164.8,196,246.9],[220,261.6,329.6,392]];
+    every(750,()=>{const b=i%4;if(b===0)ch[Math.floor(i/4)%4].forEach(f=>N(f,3.2,.3,"triangle",.05));
+      if(b%2===0){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);g.gain.setValueAtTime(.7,t);g.gain.linearRampToValueAtTime(0,t+.25);o.connect(g);g.connect(g0);o.start(t);o.stop(t+.3)}
+      NZ(.06,7000,"highpass",.12);setTimeout(()=>NZ(.05,7000,"highpass",.08),375);i++})}
+  else{const s=ac.createBufferSource(),f=ac.createBiquadFilter(),f2=ac.createBiquadFilter();s.buffer=nb;s.loop=true;f.type="lowpass";f.frequency.value=1500;f2.type="highpass";f2.frequency.value=250;s.connect(f);f.connect(f2);f2.connect(g0);s.start();srcs.push(s);g0.gain.value=.12}
+  }catch(e){}}
+function renderLv(){const s=$("lvl"),b=all().filter(e=>mode==="all"||(mode==="s")===isS(e));
+  s.innerHTML=["all"].concat(LVS).map(l=>'<option value="'+l+'">'+(l==="all"?"Semua level ("+b.length+")":l+" ("+b.filter(e=>lvl(e)===l).length+")")+'</option>').join("");s.value=lv}
+function renderSet(){$("tAuto").textContent="🔊 Auto: "+(set.auto?"ON":"OFF");$("tAuto").classList.toggle("on",set.auto);$("tMus").textContent="🎵 Musik: "+(set.music?"ON":"OFF");$("tMus").classList.toggle("on",set.music)}
+$("tAuto").onclick=()=>{set.auto=!set.auto;store.set("kk_set",set);renderSet()};
+$("tMus").onclick=()=>{set.music=!set.music;store.set("kk_set",set);renderSet();music(set.music)};
+$("lvl").onchange=e=>{lv=e.target.value;store.set("kk_lv",lv);queue=[];round=0;next();head()};
+document.addEventListener("pointerdown",()=>{if(set.music&&!mt)music(true)},{once:true});
+const SK={auto:"🎨 Tema: otomatis",ocean:"🌊 Laut",forest:"🌿 Hutan",sunset:"🌅 Senja",sakura:"🌸 Sakura",midnight:"🌌 Malam",coffee:"☕ Kopi"};
+if(!SK[set.skin])set.skin="auto";if(!MUS[set.track])set.track="ambient";
+function applySkin(){const r=document.documentElement;if(set.skin!=="auto")r.setAttribute("data-skin",set.skin);else r.removeAttribute("data-skin")}
+const opt=(o,v)=>Object.keys(o).map(k=>'<option value="'+k+'">'+o[k]+'</option>').join("");
+$("skin").innerHTML=opt(SK);$("skin").value=set.skin;$("mus").innerHTML=opt(MUS);$("mus").value=set.track;
+$("skin").onchange=e=>{set.skin=e.target.value;store.set("kk_set",set);applySkin()};
+$("mus").onchange=e=>{set.track=e.target.value;store.set("kk_set",set);if(set.music)music(true)};
+
+const all=()=>BASE.concat(custom);
+const isS=e=>e.t==="s";
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:"]/g,"").replace(/\s+/g," ").trim();
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function head(){rollDay();renderDaily();$("sc").textContent=st.sc;$("sk").textContent=streak;$("bs").textContent=st.best;
+  $("cnt").textContent=pool().length+" soal"+(custom.length?" · "+custom.length+" impor":"")+" · putaran "+round;renderLv()}
+function pool(){return all().filter(e=>(mode==="all"||(mode==="s")===isS(e))&&(lv==="all"||lvl(e)===lv))}
+function next(n){
+  if(!pool().length){lv="all";store.set("kk_lv",lv)}
+  if(!queue.length){queue=shuffle(pool().slice());round++;const q=queue.length;if(q>1&&queue[q-1]===cur){const t=queue[q-1];queue[q-1]=queue[0];queue[0]=t}}
+  cur=queue.pop();hint=0;usedHint=false;state="ask";missed=false;
+  const cp=dir==="copy";
+  $("bd").textContent=TY[cur.t]||"Kata";$("lvb").textContent="Level "+lvl(cur);
+  $("lb").textContent=cp?"Ketik ulang kata/kalimat ini:":"Ketik dalam bahasa Inggris:";
+  $("mn").textContent=cp?cur.en:cur.id;
+  $("sb").style.display=cp?"block":"none";$("sb").textContent="Artinya: "+cur.id;
+  $("pr").textContent=cp&&prOf(cur)?"🗣️ /"+prOf(cur)+"/":"";
+  $("hint").style.display=cp?"none":"";
+  $("in").value="";$("in").disabled=false;$("pt").textContent=cp?"":pattern();
+  $("fb").className="fb";if(n)fb(n.ok,n.t);$("go").textContent="Kirim";$("in").focus();if(set.auto&&cp)speak(cur.en);
+}
+function pattern(){let i=0;return cur.en.split("").map(c=>{if(c===" ")return" ";if(/[A-Za-z]/.test(c)){const r=i<hint?c:"_";i++;return r}return c}).join(" ")}
+function fb(ok,t){const f=$("fb");f.className="fb "+(ok?"ok":"er");f.textContent=t}
+function check(){
+  const v=$("in").value;if(!v.trim()||state!=="ask")return;
+  if(norm(v)===norm(cur.en)){
+    const pts=usedHint?5:10;st.sc+=pts;streak++;if(streak>st.best)st.best=streak;store.set("kk_stats",st);
+    const m=tick(),pv=cur;head();next({ok:true,t:"✅ Benar! +"+pts+" — "+pv.en+" = "+pv.id+prs(pv)+m});if(set.auto&&dir!=="copy")speak(pv.en);
+  }else{
+    streak=0;if(!missed){missed=true;again(cur)}head();fb(false,"❌ Belum tepat, coba lagi. Soal ini akan muncul lagi nanti.");
+    const c=$("in");c.classList.remove("sh");void c.offsetWidth;c.classList.add("sh");
+  }
+}
+$("go").onclick=check;
+$("in").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();check()}});
+$("hint").onclick=()=>{if(state!=="ask")return;const n=cur.en.replace(/[^A-Za-z]/g,"").length;if(hint<n)hint++;usedHint=true;$("pt").textContent=pattern()};
+$("skip").onclick=()=>{const a=cur;streak=0;if(!missed)again(a);head();next({ok:false,t:"⏭️ Dilewati. Jawaban sebelumnya: "+a.en+" = "+a.id+prs(a)})};
+$("say").onclick=()=>speak(cur.en);
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;queue=[];
+  [...$("tabs").children].forEach(x=>x.classList.toggle("on",x===b));next();head()};
+
+function guess(en){return(en.trim().split(/\s+/).length>=4||/[.?!]$/.test(en.trim()))?"s":(en.trim().includes(" ")?"p":"c")}
+function doImport(text){
+  const have=new Set(all().map(e=>e.en.toLowerCase()));let add=0,dup=0,bad=0;
+  text.split(/\r?\n/).forEach(line=>{
+    if(!line.trim())return;
+    const p=line.split(/[;|\t]/).map(x=>x.trim());
+    if(p.length<2||!p[0]||!p[1]){bad++;return}
+    const k=p[0].toLowerCase();if(have.has(k)){dup++;return}
+    let t=(p[2]||"").toLowerCase();if(!TY[t])t=guess(p[0]);
+    custom.push({en:p[0],id:p[1],t,l:/^[ABC][12]$/i.test(p[3]||"")?p[3].toUpperCase():"",pr:p[4]||""});have.add(k);add++;
+  });
+  store.set("kk_custom",custom);queue=[];head();
+  $("msg").textContent="Selesai: "+add+" ditambahkan, "+dup+" sudah ada, "+bad+" baris dilewati.";
+  if(add)next();
+}
+$("doimp").onclick=()=>{doImport($("imp").value);$("imp").value=""};
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>doImport(String(r.result).replace(/^\uFEFF/,""));r.readAsText(f);e.target.value=""};
+$("clr").onclick=()=>{if($("clr").dataset.c!=="1"){$("clr").dataset.c="1";$("clr").textContent="Ketuk lagi untuk menghapus";setTimeout(()=>{$("clr").dataset.c="";$("clr").textContent="Hapus semua hasil impor"},3000);return}
+  custom=[];store.set("kk_custom",custom);queue=[];$("clr").dataset.c="";$("clr").textContent="Hapus semua hasil impor";$("msg").textContent="Hasil impor dihapus.";head();next()};
+[...$("dirs").children].forEach(b=>b.classList.toggle("on",b.dataset.d===dir));
+$("dirs").onclick=e=>{const b=e.target.closest("button");if(!b)return;dir=b.dataset.d;store.set("kk_dir",dir);[...$("dirs").children].forEach(x=>x.classList.toggle("on",x===b));queue=[];next()};
+$("in").addEventListener("input",()=>{if(state==="ask"&&norm($("in").value)===norm(cur.en))check()});
+applySkin();renderSet();next();head();
+</script>
+</body>
+</html>
